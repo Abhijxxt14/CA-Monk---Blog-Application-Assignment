@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Navy-Indigo Theme */
+    --background: 220 30% 97%;
+    --foreground: 224 71% 8%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 224 71% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 71% 8%;
+
+    /* Deep Navy Primary */
+    --primary: 230 85% 8%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Indigo Secondary */
+    --secondary: 233 62% 26%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Slate Muted */
+    --muted: 220 20% 94%;
+    --muted-foreground: 220 10% 45%;
+
+    /* Indigo Accent */
+    --accent: 236 70% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 88%;
+    --input: 220 20% 88%;
+    --ring: 236 70% 55%;
+
+    --radius: 0.5rem;
+
+    /* Custom tokens */
+    --navy-deep: 230 85% 7%;
+    --indigo-rich: 233 62% 26%;
+    --indigo-light: 236 70% 55%;
+    --indigo-glow: 236 70% 65%;
+    --slate-warm: 220 15% 60%;
+    
+    /* Gradient backgrounds */
+    --gradient-hero: linear-gradient(135deg, hsl(230 85% 7%) 0%, hsl(233 62% 26%) 100%);
+    --gradient-overlay: linear-gradient(135deg, hsla(230, 85%, 7%, 0.9) 0%, hsla(233, 62%, 26%, 0.85) 100%);
+    --gradient-card-hover: linear-gradient(135deg, hsla(236, 70%, 55%, 0.08) 0%, hsla(233, 62%, 26%, 0.04) 100%);
+    
+    /* Shadows */
+    --shadow-card: 0 1px 3px hsla(230, 85%, 7%, 0.06), 0 4px 12px hsla(230, 85%, 7%, 0.04);
+    --shadow-card-hover: 0 4px 12px hsla(230, 85%, 7%, 0.1), 0 8px 24px hsla(230, 85%, 7%, 0.06);
+    --shadow-nav: 0 1px 3px hsla(230, 85%, 7%, 0.04);
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 224 71% 8%;
+    --sidebar-primary: 230 85% 8%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 236 70% 55%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 220 20% 90%;
+    --sidebar-ring: 236 70% 55%;
+  }
+
+  .dark {
+    --background: 230 85% 6%;
+    --foreground: 220 20% 95%;
+
+    --card: 230 60% 10%;
+    --card-foreground: 220 20% 95%;
+
+    --popover: 230 60% 10%;
+    --popover-foreground: 220 20% 95%;
+
+    --primary: 236 70% 60%;
+    --primary-foreground: 230 85% 6%;
+
+    --secondary: 233 45% 20%;
+    --secondary-foreground: 220 20% 95%;
+
+    --muted: 230 40% 15%;
+    --muted-foreground: 220 15% 60%;
+
+    --accent: 236 70% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 230 40% 18%;
+    --input: 230 40% 18%;
+    --ring: 236 70% 55%;
+
+    --sidebar-background: 230 60% 8%;
+    --sidebar-foreground: 220 20% 95%;
+    --sidebar-primary: 236 70% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 233 45% 20%;
+    --sidebar-accent-foreground: 220 20% 95%;
+    --sidebar-border: 230 40% 18%;
+    --sidebar-ring: 236 70% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-overlay {
+    background: var(--gradient-overlay);
+  }
+
+  .gradient-card-hover {
+    background: var(--gradient-card-hover);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-card-hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .shadow-nav {
+    box-shadow: var(--shadow-nav);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(var(--accent)) 0%, hsl(var(--indigo-glow)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--border));
+    border-radius: 3px;
+  }
+}
